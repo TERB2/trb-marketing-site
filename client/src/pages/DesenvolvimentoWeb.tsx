@@ -2,10 +2,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Code2, ArrowLeft, CheckCircle2, Zap, Smartphone, Search, TrendingUp, Shield } from "lucide-react";
 import { Link } from "wouter";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function DesenvolvimentoWeb() {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+      <WhatsAppButton />
       {/* Header */}
       <header className="border-b border-white/10 bg-slate-950/50 backdrop-blur-xl sticky top-0 z-50">
         <div className="container py-4 flex items-center justify-between">

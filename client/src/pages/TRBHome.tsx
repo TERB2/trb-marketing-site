@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Code2, Database, Workflow, Zap, CheckCircle2, ArrowRight, Mail, Phone, Linkedin } from "lucide-react";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function TRBHome() {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+      <WhatsAppButton />
       {/* Header/Navigation */}
       <header className="border-b border-white/10 bg-slate-950/50 backdrop-blur-xl sticky top-0 z-50">
         <div className="container py-4 flex items-center justify-between">
@@ -255,7 +257,7 @@ export default function TRBHome() {
               </Button>
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
                 <Phone className="h-5 w-5 mr-2" />
-                (11) 9999-9999
+                (11) 97100-2227
               </Button>
             </div>
           </div>
