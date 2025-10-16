@@ -6,11 +6,19 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import TRBHome from "./pages/TRBHome";
+import DesenvolvimentoWeb from "./pages/DesenvolvimentoWeb";
+import SistemasCustomizados from "./pages/SistemasCustomizados";
+import IntegracoesERP from "./pages/IntegracoesERP";
+import ConsultoriaTech from "./pages/ConsultoriaTech";
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={TRBHome} />
+      <Route path={"/desenvolvimento-web"} component={DesenvolvimentoWeb} />
+      <Route path={"/sistemas-customizados"} component={SistemasCustomizados} />
+      <Route path={"/integracoes-erp"} component={IntegracoesERP} />
+      <Route path={"/consultoria-tech"} component={ConsultoriaTech} />
       <Route path={"/aline-saleh"} component={Home} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

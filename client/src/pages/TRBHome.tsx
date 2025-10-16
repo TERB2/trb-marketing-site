@@ -83,45 +83,51 @@ export default function TRBHome() {
                 icon: Code2,
                 title: "Desenvolvimento Web",
                 description: "Sites institucionais, portais corporativos e landing pages responsivas com tecnologias modernas e performance otimizada.",
-                keywords: ["React", "Next.js", "TypeScript", "SEO"]
+                keywords: ["React", "Next.js", "TypeScript", "SEO"],
+                link: "/desenvolvimento-web"
               },
               {
                 icon: Database,
                 title: "Sistemas Customizados",
                 description: "Desenvolvimento de sistemas sob medida para atender necessidades específicas do seu negócio com escalabilidade.",
-                keywords: ["Full-stack", "APIs", "Cloud", "Segurança"]
+                keywords: ["Full-stack", "APIs", "Cloud", "Segurança"],
+                link: "/sistemas-customizados"
               },
               {
                 icon: Workflow,
                 title: "Integrações ERP",
                 description: "Integração de sistemas legados com ERPs modernos, automação de processos e sincronização de dados em tempo real.",
-                keywords: ["SAP", "TOTVS", "Protheus", "APIs REST"]
+                keywords: ["SAP", "TOTVS", "Protheus", "APIs REST"],
+                link: "/integracoes-erp"
               },
               {
                 icon: Zap,
                 title: "Consultoria Tech",
                 description: "Análise de infraestrutura, arquitetura de soluções, otimização de processos e estratégias de transformação digital.",
-                keywords: ["Arquitetura", "DevOps", "Cloud", "Estratégia"]
+                keywords: ["Arquitetura", "DevOps", "Cloud", "Estratégia"],
+                link: "/consultoria-tech"
               }
             ].map((service, index) => (
-              <Card key={index} className="bg-slate-800/50 border-slate-700 hover:border-cyan-500/50 transition-all hover:shadow-lg hover:shadow-cyan-500/10 group">
-                <CardContent className="p-6 space-y-4">
-                  <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 flex items-center justify-center group-hover:from-cyan-500/30 group-hover:to-blue-600/30 transition-all">
-                    <service.icon className="h-7 w-7 text-cyan-400" />
-                  </div>
-                  <h4 className="text-xl font-bold text-white">{service.title}</h4>
-                  <p className="text-slate-400 leading-relaxed text-sm">
-                    {service.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {service.keywords.map((keyword) => (
-                      <span key={keyword} className="text-xs px-2 py-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                        {keyword}
-                      </span>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              <a key={index} href={service.link || "#servicos"} className="block">
+                <Card className="bg-slate-800/50 border-slate-700 hover:border-cyan-500/50 transition-all hover:shadow-lg hover:shadow-cyan-500/10 group h-full">
+                  <CardContent className="p-6 space-y-4">
+                    <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 flex items-center justify-center group-hover:from-cyan-500/30 group-hover:to-blue-600/30 transition-all">
+                      <service.icon className="h-7 w-7 text-cyan-400" />
+                    </div>
+                    <h4 className="text-xl font-bold text-white">{service.title}</h4>
+                    <p className="text-slate-400 leading-relaxed text-sm">
+                      {service.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {service.keywords.map((keyword) => (
+                        <span key={keyword} className="text-xs px-2 py-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                          {keyword}
+                        </span>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </a>
             ))}
           </div>
         </div>
