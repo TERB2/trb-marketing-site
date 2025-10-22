@@ -10,6 +10,8 @@ import DesenvolvimentoWeb from "./pages/DesenvolvimentoWeb";
 import SistemasCustomizados from "./pages/SistemasCustomizados";
 import IntegracoesERP from "./pages/IntegracoesERP";
 import ConsultoriaTech from "./pages/ConsultoriaTech";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 
 function Router() {
   return (
@@ -19,6 +21,8 @@ function Router() {
       <Route path={"/sistemas-customizados"} component={SistemasCustomizados} />
       <Route path={"/integracoes-erp"} component={IntegracoesERP} />
       <Route path={"/consultoria-tech"} component={ConsultoriaTech} />
+      <Route path={"/blog"} component={Blog} />
+      <Route path={"/blog/:slug"} component={BlogPost} />
 
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

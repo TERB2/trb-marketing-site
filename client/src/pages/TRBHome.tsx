@@ -21,10 +21,11 @@ export default function TRBHome() {
               <p className="text-xs text-slate-400">Technology Solutions</p>
             </div>
           </div>
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6">
             <a href="#servicos" className="text-sm text-slate-300 hover:text-cyan-400 transition-colors">Serviços</a>
             <a href="#tecnologias" className="text-sm text-slate-300 hover:text-cyan-400 transition-colors">Tecnologias</a>
             <a href="#processo" className="text-sm text-slate-300 hover:text-cyan-400 transition-colors">Processo</a>
+            <a href="/blog" className="text-sm text-slate-300 hover:text-cyan-400 transition-colors">Blog</a>
             <a href="#contato" className="text-sm text-slate-300 hover:text-cyan-400 transition-colors">Contato</a>
           </nav>
           <Button className="hidden md:inline-flex bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 border-0">
