@@ -2,10 +2,30 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Code2, Database, Workflow, Zap, CheckCircle2, ArrowRight, Mail, Phone, Linkedin } from "lucide-react";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import Seo, { organizationNode, siteUrl } from "@/components/Seo";
+
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationNode,
+    { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: "TRB Marketing", inLanguage: "pt-BR", publisher: { "@id": `${siteUrl}/#organization` } },
+    {
+      "@type": "ItemList",
+      name: "Serviços de tecnologia da TRB Marketing",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Desenvolvimento Web", url: `${siteUrl}/desenvolvimento-web` },
+        { "@type": "ListItem", position: 2, name: "Sistemas Customizados", url: `${siteUrl}/sistemas-customizados` },
+        { "@type": "ListItem", position: 3, name: "Integrações ERP", url: `${siteUrl}/integracoes-erp` },
+        { "@type": "ListItem", position: 4, name: "Consultoria em Tecnologia", url: `${siteUrl}/consultoria-tech` },
+      ],
+    },
+  ],
+};
 
 export default function TRBHome() {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+      <Seo title="TRB Marketing | Consultoria e Desenvolvimento em Tecnologia" description="Consultoria em tecnologia, desenvolvimento web, sistemas sob medida e integrações ERP para empresas que buscam eficiência e crescimento." schema={homeSchema} />
       <WhatsAppButton />
       {/* Header/Navigation */}
       <header className="border-b border-white/10 bg-slate-950/50 backdrop-blur-xl sticky top-0 z-50">
@@ -15,9 +35,9 @@ export default function TRBHome() {
               <Code2 className="h-6 w-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              <p className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                 TRB Marketing
-              </h1>
+              </p>
               <p className="text-xs text-slate-400">Technology Solutions</p>
             </div>
           </div>
@@ -43,14 +63,14 @@ export default function TRBHome() {
               <Zap className="h-4 w-4" />
               <span>Transformação Digital e Inovação Tecnológica</span>
             </div>
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
               Soluções em{" "}
               <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
                 Tecnologia
               </span>
               <br />
               para o seu Negócio
-            </h2>
+            </h1>
             <p className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
               Consultoria especializada, desenvolvimento web de alta performance, sistemas customizados e integrações com ERPs para impulsionar sua empresa.
             </p>
@@ -73,9 +93,9 @@ export default function TRBHome() {
       <section id="servicos" className="py-20 bg-slate-900/50 backdrop-blur-sm">
         <div className="container">
           <div className="text-center mb-16">
-            <h3 className="text-4xl md:text-5xl font-bold mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
               Nossos <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Serviços</span>
-            </h3>
+            </h2>
             <p className="text-slate-400 text-lg max-w-2xl mx-auto">
               Soluções completas de tecnologia para transformar e acelerar o crescimento da sua empresa
             </p>
@@ -141,9 +161,9 @@ export default function TRBHome() {
         <div className="container">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
-              <h3 className="text-4xl md:text-5xl font-bold mb-4">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4">
                 Por que escolher a <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">TRB Marketing</span>?
-              </h3>
+              </h2>
             </div>
             <div className="grid md:grid-cols-3 gap-8">
               {[
@@ -177,9 +197,9 @@ export default function TRBHome() {
       <section id="tecnologias" className="py-20 bg-slate-900/50">
         <div className="container">
           <div className="text-center mb-12">
-            <h3 className="text-4xl md:text-5xl font-bold mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
               <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Tecnologias</span> que Dominamos
-            </h3>
+            </h2>
             <p className="text-slate-400 text-lg">Stack moderno para soluções de alta performance</p>
           </div>
           <div className="max-w-4xl mx-auto">
@@ -202,9 +222,9 @@ export default function TRBHome() {
       <section id="processo" className="py-20">
         <div className="container">
           <div className="text-center mb-16">
-            <h3 className="text-4xl md:text-5xl font-bold mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
               Nosso <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Processo</span>
-            </h3>
+            </h2>
           </div>
           <div className="max-w-5xl mx-auto grid md:grid-cols-4 gap-8">
             {[
@@ -245,9 +265,9 @@ export default function TRBHome() {
       <section id="contato" className="py-20 bg-gradient-to-r from-cyan-600 to-blue-700">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h3 className="text-4xl md:text-5xl font-bold text-white">
+            <h2 className="text-4xl md:text-5xl font-bold text-white">
               Pronto para Transformar seu Negócio?
-            </h3>
+            </h2>
             <p className="text-xl text-cyan-50">
               Entre em contato e descubra como podemos impulsionar sua empresa com tecnologia de ponta.
             </p>
@@ -258,7 +278,7 @@ export default function TRBHome() {
               </Button>
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
                 <Phone className="h-5 w-5 mr-2" />
-                (11) 97100-2227
+                (11) 99987-2384
               </Button>
             </div>
           </div>
@@ -295,4 +315,3 @@ export default function TRBHome() {
     </div>
   );
 }
-

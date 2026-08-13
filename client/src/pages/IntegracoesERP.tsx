@@ -3,10 +3,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Workflow, ArrowLeft, CheckCircle2, RefreshCw, Database, Zap, Shield } from "lucide-react";
 import { Link } from "wouter";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import Seo, { serviceSchema } from "@/components/Seo";
 
 export default function IntegracoesERP() {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+      <Seo title="Integrações ERP e Automação de Processos | TRB Marketing" description="Integramos sistemas, ERPs e APIs para sincronizar dados, reduzir tarefas manuais e conectar operações com SAP, TOTVS, Protheus e mais." path="/integracoes-erp" schema={serviceSchema("Integrações ERP", "Integrações entre ERP, APIs e sistemas corporativos para automação de processos e sincronização de dados.", "/integracoes-erp")} />
       <WhatsAppButton />
       {/* Header */}
       <header className="border-b border-white/10 bg-slate-950/50 backdrop-blur-xl sticky top-0 z-50">
@@ -17,9 +19,9 @@ export default function IntegracoesERP() {
                 <Workflow className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                <p className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                   TRB Marketing
-                </h1>
+                </p>
                 <p className="text-xs text-slate-400">Technology Solutions</p>
               </div>
             </a>
@@ -270,4 +272,3 @@ export default function IntegracoesERP() {
     </div>
   );
 }
-

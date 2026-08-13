@@ -4,6 +4,7 @@ import { Zap, Calendar, Clock, ArrowRight, Search } from "lucide-react";
 import { Link } from "wouter";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { useState } from "react";
+import Seo, { organizationNode, siteUrl } from "@/components/Seo";
 
 // Dados de exemplo dos artigos do blog
 const blogPosts = [
@@ -71,6 +72,22 @@ const blogPosts = [
 
 const categories = ["Todos", "Inteligência Artificial", "Integração", "ERP", "Cloud Computing", "Transformação Digital", "Desenvolvimento Web"];
 
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationNode,
+    {
+      "@type": "Blog",
+      "@id": `${siteUrl}/blog/#blog`,
+      url: `${siteUrl}/blog`,
+      name: "Insights sobre Tecnologia | TRB Marketing",
+      description: "Conteúdos da TRB Marketing sobre IA, ERP, integração de sistemas, cloud e desenvolvimento web.",
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+  ],
+};
+
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState("Todos");
   const [searchTerm, setSearchTerm] = useState("");
@@ -89,6 +106,7 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+      <Seo title="Blog de Tecnologia, ERP e IA para Empresas | TRB Marketing" description="Insights práticos sobre inteligência artificial, integração de sistemas, ERP, desenvolvimento web e transformação digital para empresas." path="/blog" schema={blogSchema} />
       <WhatsAppButton />
       
       {/* Header */}
@@ -100,9 +118,9 @@ export default function Blog() {
                 <Zap className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                <p className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                   TRB Marketing
-                </h1>
+                </p>
                 <p className="text-xs text-slate-400">Technology Solutions</p>
               </div>
             </a>
@@ -282,4 +300,3 @@ export default function Blog() {
     </div>
   );
 }
-

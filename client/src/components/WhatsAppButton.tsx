@@ -1,5 +1,5 @@
 export default function WhatsAppButton() {
-  const phoneNumber = "5511971002227"; // Formato internacional: 55 (Brasil) + 11 (DDD) + número
+  const phoneNumber = "5511999872384"; // Formato internacional: 55 (Brasil) + 11 (DDD) + número
   const message = "Olá! Gostaria de saber mais sobre os serviços da TRB Marketing.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
@@ -27,4 +27,3 @@ export default function WhatsAppButton() {
     </a>
   );
 }
-

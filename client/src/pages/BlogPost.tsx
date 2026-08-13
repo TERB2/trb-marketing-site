@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Zap, Calendar, Clock, ArrowLeft, Share2, Facebook, Linkedin, Twitter } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import Seo, { organizationNode, siteUrl } from "@/components/Seo";
 
 // Dados dos artigos (em produção, viriam de uma API ou CMS)
 const articles: Record<string, any> = {
@@ -209,9 +210,30 @@ export default function BlogPost() {
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const shareTitle = article.title;
+  const articleDescription = "Descubra como aplicar inteligência artificial à automação, à previsão de demanda e às decisões operacionais com um roteiro responsável de implementação.";
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode,
+      {
+        "@type": "BlogPosting",
+        headline: article.title,
+        description: articleDescription,
+        datePublished: article.date,
+        dateModified: article.date,
+        mainEntityOfPage: `${siteUrl}/blog/${slug}`,
+        inLanguage: "pt-BR",
+        author: { "@id": `${siteUrl}/#organization` },
+        publisher: { "@id": `${siteUrl}/#organization` },
+        image: article.image,
+        isPartOf: { "@id": `${siteUrl}/blog/#blog` },
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+      <Seo title={`${article.title} | TRB Marketing`} description={articleDescription} path={`/blog/${slug}`} type="article" schema={articleSchema} />
       <WhatsAppButton />
       
       {/* Header */}
@@ -223,9 +245,9 @@ export default function BlogPost() {
                 <Zap className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                <p className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                   TRB Marketing
-                </h1>
+                </p>
                 <p className="text-xs text-slate-400">Technology Solutions</p>
               </div>
             </a>
@@ -387,4 +409,3 @@ export default function BlogPost() {
     </div>
   );
 }
-

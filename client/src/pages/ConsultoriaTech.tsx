@@ -3,10 +3,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Zap, ArrowLeft, CheckCircle2, Target, TrendingUp, Users, Cloud, Lock } from "lucide-react";
 import { Link } from "wouter";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import Seo, { serviceSchema } from "@/components/Seo";
 
 export default function ConsultoriaTech() {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+      <Seo title="Consultoria em Tecnologia e Transformação Digital | TRB Marketing" description="Consultoria estratégica em tecnologia, arquitetura de soluções, cloud, DevOps e transformação digital para empresas que precisam evoluir com segurança." path="/consultoria-tech" schema={serviceSchema("Consultoria em Tecnologia", "Consultoria estratégica em tecnologia, arquitetura de soluções, cloud, DevOps e transformação digital.", "/consultoria-tech")} />
       <WhatsAppButton />
       {/* Header */}
       <header className="border-b border-white/10 bg-slate-950/50 backdrop-blur-xl sticky top-0 z-50">
@@ -17,9 +19,9 @@ export default function ConsultoriaTech() {
                 <Zap className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                <p className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                   TRB Marketing
-                </h1>
+                </p>
                 <p className="text-xs text-slate-400">Technology Solutions</p>
               </div>
             </a>
@@ -274,4 +276,3 @@ export default function ConsultoriaTech() {
     </div>
   );
 }
-

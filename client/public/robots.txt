@@ -1,15 +1,4 @@
-# robots.txt para TRB Marketing
-# https://trbmarketing.com.br
-
 User-agent: *
 Allow: /
 
-# Páginas principais
-Allow: /desenvolvimento-web
-Allow: /sistemas-customizados
-Allow: /integracoes-erp
-Allow: /consultoria-tech
-
-# Sitemap
 Sitemap: https://trbmarketing.com.br/sitemap.xml
-

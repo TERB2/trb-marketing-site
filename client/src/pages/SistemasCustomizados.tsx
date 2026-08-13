@@ -3,10 +3,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Database, ArrowLeft, CheckCircle2, Cog, Lock, Zap, Cloud, Users } from "lucide-react";
 import { Link } from "wouter";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import Seo, { serviceSchema } from "@/components/Seo";
 
 export default function SistemasCustomizados() {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+      <Seo title="Sistemas Customizados para Empresas | TRB Marketing" description="Desenvolvemos sistemas sob medida, plataformas corporativas, dashboards e aplicações integradas para automatizar processos e apoiar decisões." path="/sistemas-customizados" schema={serviceSchema("Sistemas Customizados", "Desenvolvimento de sistemas sob medida, dashboards e aplicações corporativas escaláveis.", "/sistemas-customizados")} />
       <WhatsAppButton />
       {/* Header */}
       <header className="border-b border-white/10 bg-slate-950/50 backdrop-blur-xl sticky top-0 z-50">
@@ -17,9 +19,9 @@ export default function SistemasCustomizados() {
                 <Database className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                <p className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                   TRB Marketing
-                </h1>
+                </p>
                 <p className="text-xs text-slate-400">Technology Solutions</p>
               </div>
             </a>
@@ -241,4 +243,3 @@ export default function SistemasCustomizados() {
     </div>
   );
 }
-
